@@ -3,7 +3,6 @@ import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 
-// Импортируем экраны (пока пустые, но мы их скоро заполним)
 import LoginScreen from './screens/LoginScreen';
 import HomeScreen from './screens/HomeScreen';
 import ProductsScreen from './screens/ProductsScreen';
@@ -11,7 +10,6 @@ import ProductsScreen from './screens/ProductsScreen';
 const Stack = createStackNavigator();
 const Tab = createBottomTabNavigator();
 
-// Создаём нижнее меню для главной и товаров
 function MainTabs() {
   return (
     <Tab.Navigator>
@@ -21,7 +19,6 @@ function MainTabs() {
   );
 }
 
-// Главный стек: сначала экран входа, потом – меню
 export default function App() {
   return (
     <NavigationContainer>

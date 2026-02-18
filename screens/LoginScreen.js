@@ -6,8 +6,7 @@ export default function LoginScreen({ navigation }) {
   const [password, setPassword] = useState('');
 
   const handleLogin = () => {
-    // Здесь можно добавить проверку, но в тестовом просто переходим
-    navigation.replace('Main'); // replace, чтобы нельзя было вернуться назад на вход
+    navigation.replace('Main'); 
   };
 
   return (
