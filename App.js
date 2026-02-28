@@ -1,31 +1,43 @@
-import React from 'react';
-import { NavigationContainer } from '@react-navigation/native';
-import { createStackNavigator } from '@react-navigation/stack';
-import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-
-import LoginScreen from './screens/LoginScreen';
-import HomeScreen from './screens/HomeScreen';
-import ProductsScreen from './screens/ProductsScreen';
-
-const Stack = createStackNavigator();
-const Tab = createBottomTabNavigator();
-
-function MainTabs() {
-  return (
-    <Tab.Navigator>
-      <Tab.Screen name="Главная" component={HomeScreen} />
-      <Tab.Screen name="Товары" component={ProductsScreen} />
-    </Tab.Navigator>
-  );
-}
+import React, { useState, useEffect } from 'react'; 
+import { View, Text, Button, StyleSheet } from 'react-native';
 
 export default function App() {
+  const [count, setCount] = useState(0);
+
+  
+  useEffect(() => { count % 2 === 0 && console.log(count);}, [count]);
+
   return (
-    <NavigationContainer>
-      <Stack.Navigator screenOptions={{ headerShown: false }}>
-        <Stack.Screen name="Login" component={LoginScreen} />
-        <Stack.Screen name="Main" component={MainTabs} />
-      </Stack.Navigator>
-    </NavigationContainer>
+    <View style={styles.container}>
+      <Text style={styles.counter}>{count}</Text>
+      {count % 2 === 0 && <Text style={styles.hello}>HELLO WORLD</Text>}
+      <View style={styles.buttonContainer}>
+        <Button title="-" onPress={() => setCount(count - 1)} disabled={count === 0} />
+        <Button title="+" onPress={() => {const next = count + 1; setCount(next > 9 ? 0 : next);}} />
+      </View>
+    </View>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  counter: {
+    fontSize: 80,
+    fontWeight: 'bold',
+    marginBottom: 20,
+  },
+  hello: {
+    fontSize: 30,
+    color: 'red',
+    marginBottom: 20,
+  },
+  buttonContainer: {
+    flexDirection: 'row',
+    width: '60%',
+    justifyContent: 'space-around',
+  },
+});
